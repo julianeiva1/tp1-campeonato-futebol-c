@@ -1,14 +1,6 @@
-#include <stdio.h>
-#include "bd_time.h"
-
 int main() {
-    char opcao;
-    BDTimes bdTimes;
 
-    if (!carregarTimesCSV(&bdTimes, "times.csv")) {
-        printf("Nao foi possivel carregar os times.\n");
-        return 1;
-    }
+    char opcao;
 
     do {
         printf("\n=== Sistema de Gerenciamento de Partidas ===\n");
@@ -20,38 +12,57 @@ int main() {
         printf("6 - Imprimir tabela de classificacao\n");
         printf("Q - Sair\n");
 
+
         printf("\nEscolha uma opcao: ");
         scanf(" %c", &opcao);
 
-        switch (opcao) {
+        switch(opcao) {
+
+
             case '1':
-                printf("Opcao: Consultar time\n");
+                consultarTime();
                 break;
+
 
             case '2':
-                printf("Opcao: Consultar partidas\n");
+                consultarPartidas();
                 break;
+
 
             case '3':
-            case '4':
-            case '5':
-                printf("Funcionalidade desabilitada nesta etapa do trabalho.\n");
+                atualizarPartida();
                 break;
 
-            case '6':
-                imprimirTodosTimes(&bdTimes);
+
+            case '4':
+                removerPartida();
                 break;
+
+
+            case '5':
+                inserirPartida();
+                break;
+
+
+            case '6':
+                imprimirClassificacao();
+                break;
+
 
             case 'Q':
             case 'q':
                 printf("Saindo do sistema...\n");
                 break;
 
+
             default:
                 printf("Opcao invalida!\n");
         }
 
-    } while (opcao != 'Q' && opcao != 'q');
 
+    } while(opcao != 'Q' && opcao != 'q');
+    
     return 0;
 }
+
+
