@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 TARGET = campeonato
 
-OBJ = main.o time.o partida.o
+OBJ = main.o time.o partida.o bd_time.o
 
 all: $(TARGET)
 
@@ -18,6 +18,8 @@ time.o: time.c time.h
 partida.o: partida.c partida.h
 	$(CC) $(CFLAGS) -c partida.c
 
+bd_time.o: bd_time.c bd_time.h time.h
+	$(CC) $(CFLAGS) -c bd_time.c
+
 clean:
 	rm -f *.o $(TARGET)
-

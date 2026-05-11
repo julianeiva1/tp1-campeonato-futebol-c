@@ -1,9 +1,14 @@
 #include <stdio.h>
-
+#include "bd_time.h"
 
 int main() {
     char opcao;
+    BDTimes bdTimes;
 
+    if (!carregarTimesCSV(&bdTimes, "times.csv")) {
+        printf("Nao foi possivel carregar os times.\n");
+        return 1;
+    }
 
     do {
         printf("\n=== Sistema de Gerenciamento de Partidas ===\n");
@@ -15,21 +20,17 @@ int main() {
         printf("6 - Imprimir tabela de classificacao\n");
         printf("Q - Sair\n");
 
-
         printf("\nEscolha uma opcao: ");
         scanf(" %c", &opcao);
-
 
         switch (opcao) {
             case '1':
                 printf("Opcao: Consultar time\n");
                 break;
 
-
             case '2':
                 printf("Opcao: Consultar partidas\n");
                 break;
-
 
             case '3':
             case '4':
@@ -37,27 +38,20 @@ int main() {
                 printf("Funcionalidade desabilitada nesta etapa do trabalho.\n");
                 break;
 
-
             case '6':
-                printf("Opcao: Imprimir tabela de classificacao\n");
+                imprimirTodosTimes(&bdTimes);
                 break;
-
 
             case 'Q':
             case 'q':
                 printf("Saindo do sistema...\n");
                 break;
 
-
             default:
                 printf("Opcao invalida!\n");
         }
 
-
     } while (opcao != 'Q' && opcao != 'q');
-
 
     return 0;
 }
-
-
