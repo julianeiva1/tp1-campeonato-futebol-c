@@ -2,7 +2,7 @@ int main() {
 
     char opcao;
 
-    do {
+    do {           //menuzinho
         printf("\n=== Sistema de Gerenciamento de Partidas ===\n");
         printf("1 - Consultar time\n");
         printf("2 - Consultar partidas\n");
@@ -61,7 +61,7 @@ int main() {
 
 
     } while(opcao != 'Q' && opcao != 'q');
-    
+
     return 0;
 }
 
